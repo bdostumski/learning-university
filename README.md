@@ -29,7 +29,6 @@ A fully-featured browser-based paint application that rivals desktop drawing too
 **Links:**
 - 🔗 [Live Demo](https://bdostumski.github.io/learning-javascript/)
 - 🎬 [Video Demo](https://youtu.be/jfASHPJ5DmU)
-- 📂 [Repository](./javascript-drawing/)
 
 ---
 
@@ -60,7 +59,6 @@ A full-featured blog management system with separate public-facing and admin int
 
 **Links:**
 - 🎬 [Video Demo](https://www.youtube.com/watch?v=YKbuZ7UPjUs&t=14s)
-- 📂 [Repository](./php-blog-page/)
 - 📖 [Detailed README](./php-blog-page/README.md)
 
 ---
@@ -92,7 +90,6 @@ A production-ready REST API for e-commerce platforms with comprehensive security
 - Node.js 18.x or higher
 
 **Links:**
-- 📂 [Repository](./nodejs-e-commerce-api/)
 - 📖 [API Documentation](./nodejs-e-commerce-api/consumers/README.md)
 - 🧪 [Postman Collection](./nodejs-e-commerce-api/consumers/)
 
@@ -163,7 +160,6 @@ A professional-grade shell scripting framework that automates complete Arch Linu
 - 🔄 Quick system rebuild after hardware failure
 
 **Links:**
-- 📂 [Repository](./linux-shell-scripting/)
 - 📖 [Complete Documentation](./linux-shell-scripting/README.md)
 - 🔗 [Udemy Certificate](https://bdostumski.github.io/certificates/udemy-linux-shell-scripting.html)
 
