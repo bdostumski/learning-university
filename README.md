@@ -191,6 +191,12 @@ A professional-grade shell scripting framework that automates complete Arch Linu
   Arch Linux • Linux tools<br/>
   Package management
 </td>
+<td align="center">
+  <strong>Content Publishing</strong><br/>
+  Emacs • Org Mode<br/>
+  GitHub Pages<br/>
+  Static Site Generation
+</td>
 </tr>
 </table>
 
