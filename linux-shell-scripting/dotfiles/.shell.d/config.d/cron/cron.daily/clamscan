@@ -1,0 +1,2 @@
+#!/bin/sh
+clamscan -r --quiet --bell -i /home/$USER/Downloads
