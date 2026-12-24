@@ -165,40 +165,13 @@ A professional-grade shell scripting framework that automates complete Arch Linu
 
 ## 🛠️ Technologies Used Across Projects
 
-<table>
-<tr>
-<td align="center">
-  <strong>Frontend</strong><br/>
-  HTML5 • CSS3 • SASS<br/>
-  JavaScript ES6+ • jQuery<br/>
-  Bootstrap • Canvas API
-</td>
-<td align="center">
-  <strong>Backend</strong><br/>
-  Node.js • Express<br/>
-  PHP • Apache<br/>
-  SQL • MongoDB
-</td>
-<td align="center">
-  <strong>DevOps</strong><br/>
-  Docker • Docker Compose<br/>
-  Vagrant • Kubernetes<br/>
-  Minikube
-</td>
-<td align="center">
-  <strong>System Admin</strong><br/>
-  Bash/Zsh Shell<br/>
-  Arch Linux • Linux tools<br/>
-  Package management
-</td>
-<td align="center">
-  <strong>Content Publishing</strong><br/>
-  Emacs • Org Mode<br/>
-  GitHub Pages<br/>
-  Static Site Generation
-</td>
-</tr>
-</table>
+| Technology | Stack |
+|-----------|-------|
+| **Frontend** | HTML5 • CSS3 • SASS • JavaScript ES6+ • jQuery • Bootstrap • Canvas API |
+| **Backend** | Node.js • Express • PHP • Apache • SQL • MongoDB |
+| **DevOps** | Docker • Docker Compose • Vagrant • Kubernetes • Minikube |
+| **System Admin** | Bash/Zsh Shell • Arch Linux • Linux tools • Package management |
+| **Content Publishing** | Emacs • Org Mode • GitHub Pages • Static Site Generation |
 
 ---
 
