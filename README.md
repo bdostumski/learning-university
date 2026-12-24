@@ -29,6 +29,7 @@ A fully-featured browser-based paint application that rivals desktop drawing too
 **Links:**
 - 🔗 [Live Demo](https://bdostumski.github.io/learning-javascript/)
 - 🎬 [Video Demo](https://youtu.be/jfASHPJ5DmU)
+- 📂 [Repository](./javascript-drawing/)
 
 ---
 
@@ -57,6 +58,11 @@ A full-featured blog management system with separate public-facing and admin int
 - Username: `root`
 - Password: `root`
 
+**Links:**
+- 🎬 [Video Demo](https://www.youtube.com/watch?v=YKbuZ7UPjUs&t=14s)
+- 📂 [Repository](./php-blog-page/)
+- 📖 [Detailed README](./php-blog-page/README.md)
+
 ---
 
 ### 💳 [E-Commerce REST API](./nodejs-e-commerce-api/)
@@ -84,6 +90,40 @@ A production-ready REST API for e-commerce platforms with comprehensive security
 
 **Prerequisites:**
 - Node.js 18.x or higher
+
+**Links:**
+- 📂 [Repository](./nodejs-e-commerce-api/)
+- 📖 [API Documentation](./nodejs-e-commerce-api/consumers/README.md)
+- 🧪 [Postman Collection](./nodejs-e-commerce-api/consumers/)
+
+### 🌐 [Personal Portfolio & Blog](https://github.com/bdostumski/bdostumski.github.io)
+
+A minimalist personal website and technical blog built entirely with GNU Emacs and Org Mode, published to GitHub Pages with zero JavaScript frameworks.
+
+**Features:**
+- 📝 Technical blog with tag-based organization
+- 🎓 Digital certificates showcase
+- 👤 Personal biography & CV
+- 🎨 Dark theme inspired by Doom Emacs
+- 📱 Fully responsive design
+- ⚡ Fast static site (no frameworks or dependencies)
+- 🤖 Automated Org Babel blog index generation
+- 🔄 GitHub Actions CI/CD deployment
+
+**Tech Stack:**
+- **Content:** Org Mode (`.org` files)
+- **Build:** Emacs 29.1+ with `ox-publish` & `htmlize`
+- **Styling:** Hand-written CSS (Doom One dark theme)
+- **JavaScript:** Vanilla JS (modeline, mobile nav, code copy)
+- **Hosting:** GitHub Pages
+- **CI/CD:** GitHub Actions
+
+**Live:** 🔗 **[bdostumski.github.io](https://bdostumski.github.io/)**
+
+**Key Learning:**
+- Demonstrates that production-ready websites don't require Node.js or build frameworks
+- Pure Emacs Lisp automation for content generation
+- Zero-config static site publishing with GitHub Pages
 
 ---
 
@@ -120,7 +160,10 @@ A professional-grade shell scripting framework that automates complete Arch Linu
 - 📋 Standardize tooling across engineering teams
 - 🔄 Quick system rebuild after hardware failure
 
----
+**Links:**
+- 📂 [Repository](./linux-shell-scripting/)
+- 📖 [Complete Documentation](./linux-shell-scripting/README.md)
+- 🔗 [Udemy Certificate](https://bdostumski.github.io/certificates/udemy-linux-shell-scripting.html)
 
 ## 🛠️ Technologies Used Across Projects
 
