@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog API Client Demo</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css">
+    <style>
+        body { background-color: #f8f9fa; }
+        .container { max-width: 1200px; margin-top: 20px; }
+        .card { margin-bottom: 20px; }
+        .endpoint { background: #f5f5f5; padding: 10px; border-radius: 5px; margin: 10px 0; }
+        .response { background: #e8f4f8; padding: 15px; border-radius: 5px; margin: 10px 0; max-height: 400px; overflow-y: auto; }
+        pre { margin: 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-code"></i> Blog API Client Demo</h1>
+        <p class="text-muted">Test all API endpoints directly from your browser</p>
+
+        <!-- List Articles -->
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5><i class="fas fa-list"></i> GET Articles (Paginated)</h5>
+            </div>
+            <div class="card-body">
+                <div class="endpoint">
+                    GET /api/articles?page=1&per_page=10
+                </div>
+                <button class="btn btn-primary" onclick="listArticles()">
+                    <i class="fas fa-play"></i> Execute
+                </button>
+                <div id="list-response" class="response d-none">
+                    <pre id="list-json"></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Get Single Article -->
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5><i class="fas fa-file"></i> GET Single Article</h5>
+            </div>
+            <div class="card-body">
+                <div class="form-group">
+                    <label>Article ID:</label>
+                    <input type="number" id="article-id" class="form-control" value="7">
+                </div>
+                <div class="endpoint">
+                    GET /api/articles/:id
+                </div>
+                <button class="btn btn-info" onclick="getArticle()">
+                    <i class="fas fa-play"></i> Execute
+                </button>
+                <div id="single-response" class="response d-none">
+                    <pre id="single-json"></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Articles -->
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h5><i class="fas fa-search"></i> Search Articles</h5>
+            </div>
+            <div class="card-body">
+                <div class="form-group">
+                    <label>Search Query:</label>
+                    <input type="text" id="search-query" class="form-control" placeholder="Enter search term..." value="sadfa">
+                </div>
+                <div class="endpoint">
+                    GET /api/articles/search?q=term
+                </div>
+                <button class="btn btn-warning" onclick="searchArticles()">
+                    <i class="fas fa-play"></i> Execute
+                </button>
+                <div id="search-response" class="response d-none">
+                    <pre id="search-json"></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Create Article -->
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5><i class="fas fa-plus"></i> POST Create Article (Admin Required)</h5>
+            </div>
+            <div class="card-body">
+                <div class="form-group">
+                    <label>Title:</label>
+                    <input type="text" id="new-title" class="form-control" placeholder="Article title" value="API Test Article">
+                </div>
+                <div class="form-group">
+                    <label>Content:</label>
+                    <textarea id="new-content" class="form-control" placeholder="Article content" rows="4">This is a test article created via API</textarea>
+                </div>
+                <div class="form-group">
+                    <label>Image (optional):</label>
+                    <input type="text" id="new-image" class="form-control" placeholder="image.jpg">
+                </div>
+                <div class="endpoint">
+                    POST /api/articles
+                </div>
+                <div class="alert alert-info">
+                    <small><i class="fas fa-info-circle"></i> Requires admin login session</small>
+                </div>
+                <button class="btn btn-success" onclick="createArticle()">
+                    <i class="fas fa-play"></i> Execute
+                </button>
+                <div id="create-response" class="response d-none">
+                    <pre id="create-json"></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Update Article -->
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <h5><i class="fas fa-edit"></i> PUT Update Article (Admin Required)</h5>
+            </div>
+            <div class="card-body">
+                <div class="form-group">
+                    <label>Article ID:</label>
+                    <input type="number" id="update-id" class="form-control" value="7">
+                </div>
+                <div class="form-group">
+                    <label>New Title:</label>
+                    <input type="text" id="update-title" class="form-control" value="Updated Article Title">
+                </div>
+                <div class="form-group">
+                    <label>New Content:</label>
+                    <textarea id="update-content" class="form-control" rows="4">Updated content via API</textarea>
+                </div>
+                <div class="endpoint">
+                    PUT /api/articles/:id
+                </div>
+                <div class="alert alert-info">
+                    <small><i class="fas fa-info-circle"></i> Requires admin login session</small>
+                </div>
+                <button class="btn btn-secondary" onclick="updateArticle()">
+                    <i class="fas fa-play"></i> Execute
+                </button>
+                <div id="update-response" class="response d-none">
+                    <pre id="update-json"></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Delete Article -->
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                <h5><i class="fas fa-trash"></i> DELETE Article (Admin Required)</h5>
+            </div>
+            <div class="card-body">
+                <div class="form-group">
+                    <label>Article ID:</label>
+                    <input type="number" id="delete-id" class="form-control" value="7">
+                </div>
+                <div class="endpoint">
+                    DELETE /api/articles/:id
+                </div>
+                <div class="alert alert-warning">
+                    <small><i class="fas fa-exclamation-triangle"></i> This will permanently delete the article! Requires admin login session</small>
+                </div>
+                <button class="btn btn-danger" onclick="deleteArticle()">
+                    <i class="fas fa-trash"></i> Execute
+                </button>
+                <div id="delete-response" class="response d-none">
+                    <pre id="delete-json"></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8080/api';
+
+        function showResponse(elementId, data) {
+            document.getElementById(elementId).classList.remove('d-none');
+            document.getElementById(elementId + '-json').textContent = JSON.stringify(data, null, 2);
+        }
+
+        async function listArticles() {
+            try {
+                const response = await fetch(`${API_BASE}/articles?page=1&per_page=10`);
+                const data = await response.json();
+                showResponse('list-response', data);
+            } catch (error) {
+                showResponse('list-response', { error: error.message });
+            }
+        }
+
+        async function getArticle() {
+            const id = document.getElementById('article-id').value;
+            try {
+                const response = await fetch(`${API_BASE}/articles/${id}`);
+                const data = await response.json();
+                showResponse('single-response', data);
+            } catch (error) {
+                showResponse('single-response', { error: error.message });
+            }
+        }
+
+        async function searchArticles() {
+            const query = document.getElementById('search-query').value;
+            try {
+                const response = await fetch(`${API_BASE}/articles/search?q=${encodeURIComponent(query)}`);
+                const data = await response.json();
+                showResponse('search-response', data);
+            } catch (error) {
+                showResponse('search-response', { error: error.message });
+            }
+        }
+
+        async function createArticle() {
+            const data = {
+                article_title: document.getElementById('new-title').value,
+                article_content: document.getElementById('new-content').value,
+                article_image: document.getElementById('new-image').value
+            };
+            try {
+                const response = await fetch(`${API_BASE}/articles`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                showResponse('create-response', result);
+            } catch (error) {
+                showResponse('create-response', { error: error.message });
+            }
+        }
+
+        async function updateArticle() {
+            const id = document.getElementById('update-id').value;
+            const data = {
+                article_title: document.getElementById('update-title').value,
+                article_content: document.getElementById('update-content').value
+            };
+            try {
+                const response = await fetch(`${API_BASE}/articles/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                showResponse('update-response', result);
+            } catch (error) {
+                showResponse('update-response', { error: error.message });
+            }
+        }
+
+        async function deleteArticle() {
+            const id = document.getElementById('delete-id').value;
+            if (!confirm(`Are you sure you want to delete article ${id}?`)) return;
+            try {
+                const response = await fetch(`${API_BASE}/articles/${id}`, {
+                    method: 'DELETE',
+                    credentials: 'include'
+                });
+                const data = await response.json();
+                showResponse('delete-response', data);
+            } catch (error) {
+                showResponse('delete-response', { error: error.message });
+            }
+        }
+    </script>
+</body>
+</html>

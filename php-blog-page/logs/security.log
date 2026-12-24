@@ -1,0 +1,15 @@
+[2026-12-09 06:52:47] Event: successful_login | User: root | IP: 172.18.0.1 | Details: User: root
+[2026-12-09 06:52:55] Event: user_logout | User: root | IP: 172.18.0.1 | Details: User: root
+[2026-12-09 06:57:04] Event: successful_login | User: root | IP: 172.18.0.1 | Details: User: root
+[2026-12-09 07:01:54] Event: successful_login | User: root | IP: 172.18.0.1 | Details: User: root
+[2026-12-09 07:04:49] Event: user_logout | User: root | IP: 172.18.0.1 | Details: User: root
+[2026-12-12 21:33:39] Event: failed_login | User: anonymous | IP: 172.18.0.1 | Details: CSRF token validation failed
+[2026-12-12 21:33:43] Event: successful_login | User: root | IP: 172.18.0.1 | Details: User: root
+[2026-12-12 21:37:08] Event: successful_login | User: root | IP: 172.18.0.1 | Details: User: root
+[2026-12-12 21:37:26] Event: user_logout | User: root | IP: 172.18.0.1 | Details: User: root
+[2026-12-12 21:37:30] Event: successful_login | User: root | IP: 172.18.0.1 | Details: User: root
+[2026-12-12 21:37:39] Event: user_logout | User: root | IP: 172.18.0.1 | Details: User: root
+[2026-12-12 21:38:07] Event: successful_login | User: root | IP: 172.18.0.1 | Details: User: root
+[2026-12-12 21:41:35] Event: successful_login | User: root | IP: 172.18.0.1 | Details: User: root
+[2026-12-12 22:29:45] Event: successful_login | User: root | IP: 172.18.0.1 | Details: User: root
+[2026-12-12 22:29:55] Event: user_logout | User: root | IP: 172.18.0.1 | Details: User: root
