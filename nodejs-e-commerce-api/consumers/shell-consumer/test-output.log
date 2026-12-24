@@ -1,0 +1,121 @@
+
+[0;34m========================================[0m
+[0;34mClearing Database[0m
+[0;34m========================================[0m
+✓ Database cleared
+
+[0;34m========================================[0m
+[0;34mUser: admin[0m
+[0;34m========================================[0m
+[1;33m[TEST][0m Register
+[0;32m✓[0m Register admin (HTTP 201)
+[1;33m[TEST][0m Login
+[0;32m✓[0m Login admin (HTTP 200)
+   Role: admin
+[1;33m[TEST][0m Get profile
+[0;32m✓[0m Get profile (HTTP 200)
+[1;33m[TEST][0m Create product 1
+[0;32m✓[0m Create product 1 (HTTP 201)
+   Created: 6b2b517ae3b57ccba1c652e4
+[1;33m[TEST][0m Create product 2
+[0;32m✓[0m Create product 2 (HTTP 201)
+   Created: 6b2b517ae3b57ccba1c652e5
+[1;33m[TEST][0m Get all products
+[0;32m✓[0m Get products (HTTP 200)
+[1;33m[TEST][0m Update product
+[0;32m✓[0m Update product (HTTP 200)
+[1;33m[TEST][0m Create order
+[0;32m✓[0m Create order (HTTP 201)
+   Order: 6b2b517ae3b57ccba1c652e6
+[1;33m[TEST][0m Get all orders (admin)
+[0;32m✓[0m Get all orders (HTTP 200)
+[1;33m[TEST][0m Create review
+[0;32m✓[0m Create review (HTTP 201)
+[1;33m[TEST][0m Get reviews
+[0;32m✓[0m Get reviews (HTTP 200)
+[1;33m[TEST][0m Update profile
+[0;32m✓[0m Update profile (HTTP 200)
+[1;33m[TEST][0m Delete product
+[0;32m✓[0m Delete product (HTTP 200)
+[1;33m[TEST][0m Logout
+[0;32m✓[0m Logout (HTTP 200)
+✓ Admin role set
+
+[0;34m========================================[0m
+[0;34mUser: user1[0m
+[0;34m========================================[0m
+[1;33m[TEST][0m Register
+[0;32m✓[0m Register user1 (HTTP 201)
+[1;33m[TEST][0m Login
+[0;32m✓[0m Login user1 (HTTP 200)
+   Role: user
+[1;33m[TEST][0m Get profile
+[0;32m✓[0m Get profile (HTTP 200)
+[1;33m[TEST][0m Get all products
+[0;32m✓[0m Get products (HTTP 200)
+[1;33m[TEST][0m Get my orders (user)
+[0;32m✓[0m Get my orders (HTTP 200)
+[1;33m[TEST][0m Update profile
+[0;32m✓[0m Update profile (HTTP 200)
+[1;33m[TEST][0m Logout
+[0;32m✓[0m Logout (HTTP 200)
+
+[0;34m========================================[0m
+[0;34mUser: user2[0m
+[0;34m========================================[0m
+[1;33m[TEST][0m Register
+[0;32m✓[0m Register user2 (HTTP 201)
+[1;33m[TEST][0m Login
+[0;32m✓[0m Login user2 (HTTP 200)
+   Role: user
+[1;33m[TEST][0m Get profile
+[0;32m✓[0m Get profile (HTTP 200)
+[1;33m[TEST][0m Get all products
+[0;31m✗[0m Get products (Expected 200, got 429)
+[1;33m[TEST][0m Get my orders (user)
+[0;31m✗[0m Get my orders (Expected 200, got 429)
+[1;33m[TEST][0m Update profile
+[0;31m✗[0m Update profile (Expected 200, got 429)
+[1;33m[TEST][0m Logout
+[0;31m✗[0m Logout (Expected 200, got 429)
+
+[0;34m========================================[0m
+[0;34mUser: user3[0m
+[0;34m========================================[0m
+[1;33m[TEST][0m Register
+[0;31m✗[0m Register user3 (Expected 201, got 429)
+[1;33m[TEST][0m Login
+[0;31m✗[0m Login user3 (Expected 200, got 429)
+jq: parse error: Invalid numeric literal at line 1, column 4
+   Role: 
+[1;33m[TEST][0m Get profile
+[0;31m✗[0m Get profile (Expected 200, got 429)
+[1;33m[TEST][0m Get all products
+[0;31m✗[0m Get products (Expected 200, got 429)
+[1;33m[TEST][0m Get my orders (user)
+[0;31m✗[0m Get my orders (Expected 200, got 429)
+[1;33m[TEST][0m Update profile
+[0;31m✗[0m Update profile (Expected 200, got 429)
+[1;33m[TEST][0m Logout
+[0;31m✗[0m Logout (Expected 200, got 429)
+
+[0;34m========================================[0m
+[0;34mRESULTS[0m
+[0;34m========================================[0m
+
+Total:  35
+[0;32mPassed: 24[0m
+[0;31mFailed: 11[0m
+
+[0;31mFailed:[0m
+  [0;31m✗[0m Get products (Expected 200, got 429)
+  [0;31m✗[0m Get my orders (Expected 200, got 429)
+  [0;31m✗[0m Update profile (Expected 200, got 429)
+  [0;31m✗[0m Logout (Expected 200, got 429)
+  [0;31m✗[0m Register user3 (Expected 201, got 429)
+  [0;31m✗[0m Login user3 (Expected 200, got 429)
+  [0;31m✗[0m Get profile (Expected 200, got 429)
+  [0;31m✗[0m Get products (Expected 200, got 429)
+  [0;31m✗[0m Get my orders (Expected 200, got 429)
+  [0;31m✗[0m Update profile (Expected 200, got 429)
+  [0;31m✗[0m Logout (Expected 200, got 429)

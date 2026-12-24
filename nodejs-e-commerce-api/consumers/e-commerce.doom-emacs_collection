@@ -1,0 +1,361 @@
+### E-Commerce API - Doom Emacs REST Client Collection
+### Format: restclient.el for Doom Emacs
+### Base URL: http://localhost:5000/api/v1
+
+### Variables
+:base_url = http://localhost:5000/api/v1
+:token = 
+
+#############################################
+### AUTHENTICATION ENDPOINTS
+#############################################
+
+### Register New User
+POST :base_url/auth/register
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "password": "Password123"
+}
+
+###
+
+### Login User
+POST :base_url/auth/login
+Content-Type: application/json
+
+{
+  "email": "john@example.com",
+  "password": "Password123"
+}
+
+###
+
+### Logout User
+GET :base_url/auth/logout
+
+###
+
+#############################################
+### USER ENDPOINTS
+#############################################
+
+### Get All Users (Admin Only)
+GET :base_url/users
+Authorization: Bearer :token
+
+###
+
+### Get Single User by ID
+GET :base_url/users/507f1f77bcf86cd799439011
+Authorization: Bearer :token
+
+###
+
+### Get Current User (Authenticated)
+GET :base_url/users/showMe
+Authorization: Bearer :token
+
+###
+
+### Update User Info
+PATCH :base_url/users/updateUser
+Authorization: Bearer :token
+Content-Type: application/json
+
+{
+  "name": "Jane Doe",
+  "email": "jane@example.com"
+}
+
+###
+
+### Update User Password
+PATCH :base_url/users/updateUserPassword
+Authorization: Bearer :token
+Content-Type: application/json
+
+{
+  "oldPassword": "OldPassword123",
+  "newPassword": "NewPassword456"
+}
+
+###
+
+#############################################
+### PRODUCT ENDPOINTS
+#############################################
+
+### Get All Products (Public)
+GET :base_url/products
+
+###
+
+### Get Single Product by ID (Public)
+GET :base_url/products/507f1f77bcf86cd799439011
+
+###
+
+### Create Product (Admin Only)
+POST :base_url/products
+Authorization: Bearer :token
+Content-Type: application/json
+
+{
+  "name": "Office Chair",
+  "price": 299.99,
+  "description": "Comfortable office chair with lumbar support",
+  "category": "office",
+  "company": "ikea",
+  "colors": ["#000000", "#FFFFFF"],
+  "featured": false,
+  "freeShipping": true,
+  "inventory": 50
+}
+
+###
+
+### Update Product (Admin Only)
+PATCH :base_url/products/507f1f77bcf86cd799439011
+Authorization: Bearer :token
+Content-Type: application/json
+
+{
+  "price": 349.99,
+  "inventory": 45,
+  "featured": true
+}
+
+###
+
+### Delete Product (Admin Only)
+DELETE :base_url/products/507f1f77bcf86cd799439011
+Authorization: Bearer :token
+
+###
+
+### Upload Product Image (Admin Only)
+POST :base_url/products/uploadImage
+Authorization: Bearer :token
+
+###
+
+#############################################
+### REVIEW ENDPOINTS
+#############################################
+
+### Get All Reviews (Public)
+GET :base_url/reviews
+
+###
+
+### Get Reviews for Specific Product (Public)
+GET :base_url/reviews?product=507f1f77bcf86cd799439011
+
+###
+
+### Get Single Review by ID (Public)
+GET :base_url/reviews/507f1f77bcf86cd799439012
+
+###
+
+### Create Review (Authenticated)
+POST :base_url/reviews
+Authorization: Bearer :token
+Content-Type: application/json
+
+{
+  "product": "507f1f77bcf86cd799439011",
+  "rating": 5,
+  "title": "Excellent Product!",
+  "comment": "Great quality and very comfortable. Highly recommended!"
+}
+
+###
+
+### Update Review (Own Review Only)
+PATCH :base_url/reviews/507f1f77bcf86cd799439012
+Authorization: Bearer :token
+Content-Type: application/json
+
+{
+  "rating": 4,
+  "title": "Good Product",
+  "comment": "Pretty good, but could be better"
+}
+
+###
+
+### Delete Review (Own Review Only)
+DELETE :base_url/reviews/507f1f77bcf86cd799439012
+Authorization: Bearer :token
+
+###
+
+#############################################
+### ORDER ENDPOINTS
+#############################################
+
+### Get All Orders (Admin Only)
+GET :base_url/orders
+Authorization: Bearer :token
+
+###
+
+### Get Single Order by ID
+GET :base_url/orders/507f1f77bcf86cd799439013
+Authorization: Bearer :token
+
+###
+
+### Get Current User Orders
+GET :base_url/orders/showAllMyOrders
+Authorization: Bearer :token
+
+###
+
+### Create Order (Authenticated)
+POST :base_url/orders
+Authorization: Bearer :token
+Content-Type: application/json
+
+{
+  "tax": 50,
+  "shippingFee": 10,
+  "subtotal": 500,
+  "orderItems": [
+    {
+      "name": "Office Chair",
+      "image": "/uploads/chair.jpg",
+      "price": 299.99,
+      "amount": 1,
+      "product": "507f1f77bcf86cd799439011"
+    },
+    {
+      "name": "Desk",
+      "image": "/uploads/desk.jpg",
+      "price": 199.99,
+      "amount": 1,
+      "product": "507f1f77bcf86cd799439014"
+    }
+  ]
+}
+
+###
+
+### Update Order Status (Admin Only)
+PATCH :base_url/orders/507f1f77bcf86cd799439013
+Authorization: Bearer :token
+Content-Type: application/json
+
+{
+  "paymentIntentId": "pi_123456789"
+}
+
+###
+
+#############################################
+### HEALTH CHECK & TESTING
+#############################################
+
+### Health Check - Root Endpoint
+GET http://localhost:5000/
+
+###
+
+### Health Check - API Version
+GET http://localhost:5000/api/v1
+
+###
+
+### Test Signed Cookies
+GET http://localhost:5000/api/v1
+
+###
+
+#############################################
+### NOTES & USAGE INSTRUCTIONS
+#############################################
+
+# HOW TO USE THIS FILE IN DOOM EMACS:
+
+# 1. Prerequisites:
+#    - Install restclient: doom install :tools rest
+#    - Or manually: (use-package! restclient)
+
+# 2. Open this file in Doom Emacs:
+#    - SPC f f (find-file)
+#    - Select this file
+
+# 3. Execute requests:
+#    - Place cursor on request block
+#    - C-c C-c (restclient-http-send-current)
+#    - Or M-x restclient-http-send-current
+
+# 4. Set variables:
+#    - For token: :token = <your-jwt-token>
+#    - Automatically saved in this file
+
+# 5. View responses:
+#    - Opens in a new buffer
+#    - Formatted JSON responses
+
+# QUICK WORKFLOW:
+
+# 1. Register user (copy token from response)
+# 2. Update :token = <copied-token>
+# 3. Use token in authenticated requests
+# 4. Test all endpoints
+
+# TIPS:
+
+# - Comments start with ### or #
+# - Variables: :variable_name = value
+# - Use variables: :variable_name
+# - Multiple headers: separate by newlines
+# - Query params: ?param=value
+# - Cookies: Cookie: name=value
+# - Response saved to variable: :name = (response-body)
+
+# ENVIRONMENT:
+
+# Base URL: http://localhost:5000/api/v1
+# Default Port: 5000
+# Protocol: HTTP (use HTTPS in production)
+
+# AUTHENTICATION:
+
+# - Register: POST /auth/register (no token needed)
+# - Login: POST /auth/login (returns token in cookie)
+# - Use token: Authorization: Bearer :token
+# - Token expires: 1 day
+# - Stored in: HTTP-only signed cookie
+
+# USER ROLES:
+
+# Admin: Can manage all resources
+# User: Can only manage own resources
+
+# RESPONSE FORMAT:
+
+# All responses are JSON
+# Error format: { "msg": "error message" }
+# Success includes: relevant data object
+
+# STATUS CODES:
+
+# 200 OK - Request successful
+# 201 Created - Resource created
+# 400 Bad Request - Invalid input
+# 401 Unauthorized - No/invalid token
+# 403 Forbidden - Insufficient permissions
+# 404 Not Found - Resource not found
+# 500 Server Error - Internal server error
+
+# POSTMAN EQUIVALENT:
+
+# This file replaces e-commerce.postman_collection.json
+# Same endpoints, Doom Emacs native format
+# No dependencies on Postman

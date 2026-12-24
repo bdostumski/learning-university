@@ -1,0 +1,12 @@
+npm notice run e-commerce-api@1.0.0 dev
+npm notice run nodemon app.js
+[33m[nodemon] 3.1.14[39m
+[33m[nodemon] to restart at any time, enter `rs`[39m
+[33m[nodemon] watching path(s): *.*[39m
+[33m[nodemon] watching extensions: js,mjs,cjs,json[39m
+[32m[nodemon] starting `node app.js`[39m
+Server is running on port 5000
+POST /api/v1/orders/calculateTotal 200 57 - 4.647 ms
+POST /api/v1/orders/calculateTotal 200 59 - 0.546 ms
+PATCH /api/v1/orders/6b2c2774ed5bf14b0d0fb47c 200 682 - 12.354 ms
+GET /favicon.ico 404 20 - 1.247 ms
