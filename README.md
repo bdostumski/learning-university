@@ -122,29 +122,6 @@ A professional-grade shell scripting framework that automates complete Arch Linu
 
 ---
 
-## 🚀 Quick Start
-
-Each project includes its own setup instructions. Navigate to the project directory and refer to its README for specific deployment and development steps.
-
-```bash
-# JavaScript Drawing Application
-cd javascript-drawing
-
-# PHP Blog Platform
-cd php-blog-page
-
-# Node.js E-Commerce API
-cd nodejs-e-commerce-api
-npm install
-npm run dev
-
-# Arch Linux Automation Framework
-cd linux-shell-scripting
-./install.sh
-```
-
----
-
 ## 🛠️ Technologies Used Across Projects
 
 <table>
