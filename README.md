@@ -96,6 +96,8 @@ A production-ready REST API for e-commerce platforms with comprehensive security
 - 📖 [API Documentation](./nodejs-e-commerce-api/consumers/README.md)
 - 🧪 [Postman Collection](./nodejs-e-commerce-api/consumers/)
 
+---
+
 ### 🌐 [Personal Portfolio & Blog](https://github.com/bdostumski/bdostumski.github.io)
 
 A minimalist personal website and technical blog built entirely with GNU Emacs and Org Mode, published to GitHub Pages with zero JavaScript frameworks.
