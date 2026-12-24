@@ -135,10 +135,4 @@ npm run dev
 
 ## 👨‍💻 Author
 
-**Blaze Dostumski** — University of Information Technologies
-
----
-
-## 📄 License
-
-These projects are part of academic coursework. Each project includes its own licensing details.
+**Borislav Dostumski** — Created while pursuing studies at the University of Information Technologies.
