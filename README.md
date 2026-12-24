@@ -87,6 +87,41 @@ A production-ready REST API for e-commerce platforms with comprehensive security
 
 ---
 
+### 🐧 [arch-frame — Automated Arch Linux Setup Framework](./linux-shell-scripting/)
+
+A professional-grade shell scripting framework that automates complete Arch Linux system installation and configuration with 100+ GB of software in a single command.
+
+**Features:**
+- 🤖 One-command automated installation & configuration
+- 🐚 Dual shell support (Zsh & Bash) with shared configuration
+- 📦 100+ pre-configured packages organized by category
+- 🎨 Beautiful terminal with Powerlevel10k + Nerd Fonts + plugins
+- 🛡️ Security-first: ClamAV antivirus, UFW firewall, GPG encryption
+- 🖥️ Machine profiles (laptop, desktop, server, workstation)
+- 📧 Email integration (mu4e + isync + msmtp)
+- 🧠 Pre-configured Doom Emacs IDE with LSP, org-mode, Magit
+- 🔀 Rich Git configuration with 100+ aliases & delta diffs
+- 🔧 Polyglot dev environment (Python, Node, Go, Rust, Java, Ruby, etc.)
+- 🧩 Built-in templates (Git, Docker, Kubernetes, Vagrant)
+- ⚡ Idempotent & safe (backups all existing configs)
+
+**Tech Stack:**
+- Bash/Zsh shell scripting
+- Arch Linux pacman + AUR (yay)
+- Doom Emacs configuration
+- Git automation
+- Docker & Kubernetes ready
+- Virtualisation (QEMU/KVM, VirtualBox)
+
+**Use Cases:**
+- 🖥️ Provision developer workstations consistently
+- 🔒 Enforce security policies at installation time
+- ⚙️ Deploy specialized Linux environments
+- 📋 Standardize tooling across engineering teams
+- 🔄 Quick system rebuild after hardware failure
+
+---
+
 ## 🚀 Quick Start
 
 Each project includes its own setup instructions. Navigate to the project directory and refer to its README for specific deployment and development steps.
@@ -102,6 +137,10 @@ cd php-blog-page
 cd nodejs-e-commerce-api
 npm install
 npm run dev
+
+# Arch Linux Automation Framework
+cd linux-shell-scripting
+./install.sh
 ```
 
 ---
@@ -127,6 +166,12 @@ npm run dev
   Docker • Docker Compose<br/>
   Vagrant • Kubernetes<br/>
   Minikube
+</td>
+<td align="center">
+  <strong>System Admin</strong><br/>
+  Bash/Zsh Shell<br/>
+  Arch Linux • Linux tools<br/>
+  Package management
 </td>
 </tr>
 </table>
