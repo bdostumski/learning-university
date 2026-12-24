@@ -816,12 +816,6 @@ try {
 
 ---
 
-## 📄 License
-
-ISC License
-
----
-
 ## 🎉 Summary
 
 This is a complete, production-ready e-commerce API with:

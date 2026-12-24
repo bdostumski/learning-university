@@ -427,19 +427,5 @@ This project demonstrates:
 
 ## 👨‍💻 Author
 
-**Blaze Dostumski** — University of Information Technologies
+**Borislav Dostumski** — University of Information Technologies
 
----
-
-## 📄 License
-
-MIT License - See LICENSE file for details
-
----
-
-## 📞 Support
-
-For issues, questions, or suggestions:
-- 📧 Open an issue on GitHub
-- 🎥 Reference the demo video for guidance
-- 📖 Check the troubleshooting section above
