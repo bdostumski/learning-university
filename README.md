@@ -90,7 +90,7 @@ A production-ready REST API for e-commerce platforms with comprehensive security
 - Node.js 18.x or higher
 
 **Links:**
-- 📖 [API Documentation](./nodejs-e-commerce-api/consumers/README.md)
+- 📖 [API Documentation](./nodejs-e-commerce-api/consumers/README.md
 - 🧪 [Postman Collection](./nodejs-e-commerce-api/consumers/)
 
 ---

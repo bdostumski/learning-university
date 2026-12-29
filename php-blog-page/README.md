@@ -425,6 +425,215 @@ This project demonstrates:
 
 ---
 
+## 🔌 REST API Documentation
+
+The blog includes a complete REST API for managing articles and authentication programmatically.
+
+### Quick Start
+
+**Interactive API Documentation:** Open `swagger-ui.html` in your browser for a visual, interactive API explorer.
+
+**Base URL:**
+```
+http://localhost/api
+```
+
+### Authentication
+
+Protected endpoints (POST, PUT, DELETE) require session-based authentication:
+- User must be logged in with valid PHP session (`PHPSESSID` cookie)
+- Returns `401 Unauthorized` if not authenticated
+
+### API Endpoints
+
+#### 🔐 Authentication
+
+| Method | Endpoint | Auth | Description |
+|--------|----------|------|-------------|
+| **POST** | `/auth/login` | ❌ | Login with username and password |
+| **POST** | `/auth/logout` | ✅ | Logout current user |
+| **GET** | `/auth/me` | ✅ | Get current user information |
+| **POST** | `/auth/change-password` | ✅ | Change password |
+
+#### 📖 Articles
+
+| Method | Endpoint | Auth | Description |
+|--------|----------|------|-------------|
+| **GET** | `/articles?page=1&limit=10` | ❌ | List all articles (paginated) |
+| **GET** | `/articles/{id}` | ❌ | Get single article |
+| **GET** | `/articles/search?search=term` | ❌ | Search articles (min 2 chars) |
+| **POST** | `/articles` | ✅ | Create new article |
+| **PUT** | `/articles/{id}` | ✅ | Update article |
+| **DELETE** | `/articles/{id}` | ✅ | Delete article |
+
+### Example Requests
+
+**Login:**
+```bash
+curl -X POST "http://localhost/api/auth/login" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "username": "admin",
+    "password": "password123"
+  }' \
+  -c cookies.txt
+```
+
+**Get Current User:**
+```bash
+curl -X GET "http://localhost/api/auth/me" \
+  -b cookies.txt
+```
+
+**Change Password:**
+```bash
+curl -X POST "http://localhost/api/auth/change-password" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "old_password": "oldpassword123",
+    "new_password": "newpassword456"
+  }' \
+  -b cookies.txt
+```
+
+**List Articles:**
+```bash
+curl -X GET "http://localhost/api/articles?page=1&limit=10"
+```
+
+**Get Single Article:**
+```bash
+curl -X GET "http://localhost/api/articles/1"
+```
+
+**Search Articles:**
+```bash
+curl -X GET "http://localhost/api/articles/search?search=PHP"
+```
+
+**Create Article (Authenticated):**
+```bash
+curl -X POST "http://localhost/api/articles" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "article_title": "My Article",
+    "article_content": "Article content here",
+    "article_image": "image.jpg"
+  }' \
+  -b cookies.txt
+```
+
+**Update Article:**
+```bash
+curl -X PUT "http://localhost/api/articles/1" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "article_title": "Updated Title",
+    "article_content": "Updated content"
+  }' \
+  -b cookies.txt
+```
+
+**Delete Article:**
+```bash
+curl -X DELETE "http://localhost/api/articles/1" \
+  -b cookies.txt
+```
+
+**Logout:**
+```bash
+curl -X POST "http://localhost/api/auth/logout" \
+  -b cookies.txt
+```
+
+### Request/Response Format
+
+**Login Success Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "user_id": 1,
+    "username": "admin",
+    "message": "Login successful"
+  },
+  "message": "Login successful"
+}
+```
+
+**Article Success Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "article_id": 1,
+    "article_title": "Article Title",
+    "article_content": "Content here...",
+    "article_image": "image.jpg",
+    "article_created_date": "2024-01-15 10:30:00"
+  },
+  "message": "Article found"
+}
+```
+
+**Paginated Response:**
+```json
+{
+  "success": true,
+  "data": [...],
+  "pagination": {
+    "page": 1,
+    "limit": 10,
+    "total": 25,
+    "pages": 3
+  }
+}
+```
+
+**Error Response:**
+```json
+{
+  "success": false,
+  "error": "Error description"
+}
+```
+
+### Validation Rules
+
+- **Username:** Required for login
+- **Password:** Required for login
+- **Title:** Required, max 200 characters
+- **Content:** Required, max 50,000 characters (line breaks auto-converted to `<br>`)
+- **Search:** Minimum 2 characters
+- **Article ID:** Positive integer
+
+### Response Status Codes
+
+| Code | Meaning |
+|------|---------|
+| 200 | OK — Successful request |
+| 201 | Created — Resource created successfully |
+| 400 | Bad Request — Invalid parameters |
+| 401 | Unauthorized — Authentication required |
+| 404 | Not Found — Resource doesn't exist |
+| 500 | Server Error |
+
+### CORS Support
+
+The API supports Cross-Origin requests:
+- `Access-Control-Allow-Origin: *`
+- `Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS`
+- `Access-Control-Allow-Headers: Content-Type, Authorization`
+
+### Documentation Files
+
+| File | Purpose |
+|------|---------|
+| `swagger.json` | Complete OpenAPI 3.0 specification |
+| `swagger-ui.html` | Interactive API documentation (open in browser) |
+
+---
+
 ## 👨‍💻 Author
 
 **Borislav Dostumski** — University of Information Technologies
