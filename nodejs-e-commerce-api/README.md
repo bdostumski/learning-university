@@ -4,18 +4,19 @@ A fully-featured REST API for an e-commerce platform built with Node.js, Express
 
 **Table of Contents:**
 1. [Quick Start](#-quick-start)
-2. [Features](#-features)
-3. [Architecture](#-architecture)
-4. [Installation](#-installation--setup)
-5. [Environment Variables](#-environment-variables)
-6. [Database Models](#-database-models)
-7. [API Endpoints](#-api-endpoints)
-8. [Authentication & Authorization](#-authentication--authorization)
-9. [Error Handling](#-error-handling)
-10. [Security](#-security-features)
-11. [Project Structure](#-project-structure)
-12. [Code Examples](#-code-examples)
-13. [Troubleshooting](#-troubleshooting)
+2. [🔍 Swagger Documentation](#-swagger-documentation) ⭐ NEW
+3. [Features](#-features)
+4. [Architecture](#-architecture)
+5. [Installation](#-installation--setup)
+6. [Environment Variables](#-environment-variables)
+7. [Database Models](#-database-models)
+8. [API Endpoints](#-api-endpoints)
+9. [Authentication & Authorization](#-authentication--authorization)
+10. [Error Handling](#-error-handling)
+11. [Security](#-security-features)
+12. [Project Structure](#-project-structure)
+13. [Code Examples](#-code-examples)
+14. [Troubleshooting](#-troubleshooting)
 
 ---
 
@@ -37,6 +38,213 @@ npm start      # Production mode
 ```
 
 **Server runs on:** `http://localhost:5000`
+
+---
+
+## 🔍 Swagger Documentation
+
+### Interactive API Documentation
+
+The API includes comprehensive **Swagger/OpenAPI 3.0** documentation with an interactive UI for exploring and testing all endpoints.
+
+#### 🌐 Access Swagger UI
+```
+http://localhost:5000/api-docs/
+```
+
+#### 📋 Download OpenAPI Specification
+```
+http://localhost:5000/api-docs/swagger.json
+```
+
+### Quick Swagger Setup
+
+1. **Start the server:**
+   ```bash
+   npm run dev
+   ```
+
+2. **Open Swagger UI in browser:**
+   ```
+   http://localhost:5000/api-docs/
+   ```
+
+3. **Explore and test endpoints:**
+   - Browse endpoint categories (Products, Users, Reviews, Orders)
+   - Click "Try it out" on any endpoint
+   - Enter parameters and test live
+   - View real responses
+
+### Authentication in Swagger UI
+
+#### Step 1: Get a Token
+1. Expand the **Authentication** section
+2. Click on `POST /auth/register` or `POST /auth/login`
+3. Click "Try it out"
+4. Fill in credentials and click "Execute"
+5. Copy the JWT token from the response
+
+#### Step 2: Authorize Your Session
+1. Click the green **"Authorize"** button at the top
+2. Enter: `Bearer <your_jwt_token>`
+3. Click "Authorize"
+4. Now all protected endpoints will include your token
+
+#### Step 3: Test Protected Endpoints
+1. Expand any section (Users, Orders, etc.)
+2. Try any protected endpoint
+3. Click "Try it out" → "Execute"
+4. Endpoint automatically uses your token
+
+### Documentation Features
+
+✅ **Complete Endpoint Reference**
+- All 25+ endpoints fully documented
+- Request/response examples
+- Parameter descriptions
+- Error response codes
+
+✅ **Live Testing**
+- Try-it-out functionality
+- Real request/response preview
+- cURL command generation
+- Response validation
+
+✅ **Data Schemas**
+- User, Product, Review, Order schemas defined
+- Required fields marked
+- Example values provided
+- Type validation
+
+✅ **Security Documentation**
+- JWT Bearer Token setup
+- Role-based access control
+- Authentication requirements marked
+- Error scenarios documented
+
+### Swagger Documentation Files
+
+| File | Purpose |
+|------|---------|
+| `swagger.js` | Configuration & schema definitions |
+| `SWAGGER_INDEX.md` | Navigation guide (start here) |
+| `QUICK_START_SWAGGER.md` | 5-minute quick reference |
+| `SWAGGER_DOCUMENTATION.md` | Complete endpoint reference |
+| `API_USAGE_EXAMPLES.md` | Real-world code examples |
+
+### Example: Testing with Swagger
+
+**Get All Products (No Auth Required):**
+1. Open `http://localhost:5000/api-docs/`
+2. Click on `Products` section
+3. Click on `GET /products`
+4. Click "Try it out"
+5. Click "Execute"
+6. See live product data
+
+**Create a Review (Auth Required):**
+1. First authorize with token (see steps above)
+2. Scroll to `Reviews` section
+3. Click on `POST /reviews`
+4. Click "Try it out"
+5. Fill in example data:
+   ```json
+   {
+     "title": "Great product!",
+     "rating": 5,
+     "comment": "Excellent quality",
+     "product": "507f1f77bcf86cd799439012"
+   }
+   ```
+6. Click "Execute"
+7. Review created successfully
+
+### Import into Postman/Insomnia
+
+The OpenAPI spec can be imported into API testing tools:
+
+**Postman:**
+1. Click "Import"
+2. Enter: `http://localhost:5000/api-docs/swagger.json`
+3. All endpoints and schemas auto-imported
+
+**Insomnia:**
+1. Click "Import"
+2. Select "OpenAPI 3.0"
+3. Enter: `http://localhost:5000/api-docs/swagger.json`
+4. Ready to test
+
+### Quick cURL Examples
+
+```bash
+# List products (no auth needed)
+curl http://localhost:5000/api/v1/products
+
+# Register user
+curl -X POST http://localhost:5000/api/v1/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "John Doe",
+    "email": "john@example.com",
+    "password": "Password123"
+  }'
+
+# Login and get token
+curl -X POST http://localhost:5000/api/v1/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "john@example.com",
+    "password": "Password123"
+  }'
+
+# Use token for protected endpoint
+curl -H "Authorization: Bearer <your_token>" \
+  http://localhost:5000/api/v1/users/showMe
+
+# Create review (authenticated)
+curl -X POST http://localhost:5000/api/v1/reviews \
+  -H "Authorization: Bearer <your_token>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Great!",
+    "rating": 5,
+    "comment": "Love it",
+    "product": "product_id"
+  }'
+```
+
+### Endpoints at a Glance
+
+**Public Endpoints (No Auth):**
+- GET `/products` - List products
+- GET `/products/{id}` - Get single product
+- GET `/reviews` - List reviews
+- POST `/orders/calculateTotal` - Calculate totals
+
+**Authentication Endpoints:**
+- POST `/auth/register` - Create account
+- POST `/auth/login` - Get token
+- GET `/auth/logout` - Logout
+
+**User Endpoints (Auth Required):**
+- GET `/users/showMe` - Current user profile
+- PATCH `/users/updateUser` - Update profile
+- PATCH `/users/updateUserPassword` - Change password
+
+**Protected Endpoints (Auth + Permissions):**
+- POST `/products` - Create (admin)
+- DELETE `/products/{id}` - Delete (admin)
+- POST `/reviews` - Create review (any user)
+- POST `/orders` - Create order (any user)
+- PATCH `/orders/{id}` - Update status (admin)
+
+### Full Swagger Documentation
+
+For complete documentation with examples and advanced features, see:
+- **Full Guide:** `SWAGGER_DOCUMENTATION.md`
+- **Code Examples:** `API_USAGE_EXAMPLES.md`
+- **Navigation:** `SWAGGER_INDEX.md`
+- **Setup Details:** `SWAGGER_SETUP_SUMMARY.md`
 
 ---
 

@@ -100,6 +100,16 @@ const reviewRouter = require('./routes/reviewRoute');   // /reviews endpoints
 const orderRouter = require('./routes/orderRoute');     // /orders endpoints
 
 // ============================================================================
+// SWAGGER DOCUMENTATION
+// ============================================================================
+
+// swagger-ui-express: Serve interactive API documentation
+// Displays: Swagger UI for exploring and testing API endpoints
+// Access: http://localhost:3000/api-docs
+const swaggerUI = require('swagger-ui-express');
+const swaggerSpec = require('./swagger');
+
+// ============================================================================
 // ERROR HANDLING
 // ============================================================================
 
@@ -176,6 +186,10 @@ app.use(fileUpload());
 app.get('/', (req, res) => {
   res.send('e-commerce api');
 });
+
+// SWAGGER DOCUMENTATION
+// Interactive API documentation - available at /api-docs
+app.use('/api-docs', swaggerUI.serve, swaggerUI.setup(swaggerSpec));
 
 // Test endpoint - View signed cookies
 // Displays: Parsed and verified cookies from request

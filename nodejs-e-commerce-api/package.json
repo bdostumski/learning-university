@@ -25,6 +25,8 @@
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.13.6",
     "morgan": "^1.10.0",
+    "swagger-jsdoc": "^6.3.0",
+    "swagger-ui-express": "^5.0.1",
     "validator": "^13.6.0",
     "xss-clean": "^0.1.1"
   },
